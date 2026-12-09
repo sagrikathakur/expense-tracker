@@ -5,7 +5,7 @@ const Footer = () => {
     <footer className="bg-white border-t border-slate-200 text-slate-600 py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-
+          
           {/* Brand Info */}
           <div className="space-y-3">
             <div className="flex items-center gap-2">
@@ -26,18 +26,19 @@ const Footer = () => {
               <li><a href="#dashboard" className="hover:text-emerald-600 transition">Dashboard</a></li>
               <li><a href="#transactions" className="hover:text-emerald-600 transition">Transactions</a></li>
               <li><a href="#budgets" className="hover:text-emerald-600 transition">Budget Planner</a></li>
+              <li><a href="#goals" className="hover:text-emerald-600 transition">Savings Goals</a></li>
               <li><a href="#analytics" className="hover:text-emerald-600 transition">Spending Analytics</a></li>
             </ul>
           </div>
 
-          {/* AI Features */}
+          {/* AI & Account */}
           <div>
-            <h4 className="text-slate-900 text-xs font-semibold uppercase tracking-wider mb-3">AI Intelligence</h4>
+            <h4 className="text-slate-900 text-xs font-semibold uppercase tracking-wider mb-3">AI & Account</h4>
             <ul className="space-y-2 text-xs">
-              <li><a href="#ai-assistant" className="hover:text-emerald-600 transition">Smart Insights</a></li>
-              <li><a href="#ai-assistant" className="hover:text-emerald-600 transition">Expense Prediction</a></li>
-              <li><a href="#ai-assistant" className="hover:text-emerald-600 transition">Budget Suggestions</a></li>
-              <li><a href="#ai-assistant" className="hover:text-emerald-600 transition">Monthly Reports</a></li>
+              <li><a href="#ai-assistant" className="hover:text-emerald-600 transition">AI Financial Assistant</a></li>
+              <li><a href="#notifications" className="hover:text-emerald-600 transition">Smart Notifications</a></li>
+              <li><a href="#profile" className="hover:text-emerald-600 transition">Profile & Preferences</a></li>
+              <li><a href="#auth" className="hover:text-emerald-600 transition">Login & Registration</a></li>
             </ul>
           </div>
 
@@ -58,9 +59,9 @@ const Footer = () => {
         <div className="pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
           <p>© 2026 AI Personal Finance Tracker. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="#privacy" className="hover:text-slate-600">Privacy Policy</a>
-            <a href="#terms" className="hover:text-slate-600">Terms of Service</a>
-            <a href="#security" className="hover:text-slate-600">Security Overview</a>
+            <a href="#profile" className="hover:text-slate-600">Privacy Settings</a>
+            <a href="#notifications" className="hover:text-slate-600">Alert Rules</a>
+            <a href="#auth" className="hover:text-slate-600">Security Overview</a>
           </div>
         </div>
       </div>
