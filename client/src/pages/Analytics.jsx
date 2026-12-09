@@ -1,161 +1,157 @@
 import React from 'react';
+import ChartCard from '../Components/ChartCard.jsx';
 
 const Analytics = () => {
   return (
     <div className="space-y-6">
       
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Spending & Financial Analytics</h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Visual breakdown of your earnings, expenditures, and monthly savings trends.
+          <h1 className="text-xl font-bold text-neutral-900 tracking-tight">Analytics</h1>
+          <p className="text-xs text-neutral-500 mt-1">
+            Breakdown of spending categories and monthly cash flow trends.
           </p>
         </div>
-        <div className="flex items-center gap-2 bg-white border border-slate-200 p-1 rounded-lg text-xs shadow-xs">
-          <button type="button" className="px-3 py-1 bg-emerald-600 text-white font-bold rounded">Month</button>
-          <button type="button" className="px-3 py-1 text-slate-600 hover:text-slate-900">Quarter</button>
-          <button type="button" className="px-3 py-1 text-slate-600 hover:text-slate-900">Year</button>
+
+        <div className="inline-flex items-center gap-1 bg-white border border-neutral-200 p-1 rounded-lg text-xs">
+          <button type="button" className="px-3 py-1 bg-neutral-900 text-white font-medium rounded-md cursor-pointer">
+            Month
+          </button>
+          <button type="button" className="px-3 py-1 text-neutral-600 hover:text-neutral-900 cursor-pointer">
+            Quarter
+          </button>
+          <button type="button" className="px-3 py-1 text-neutral-600 hover:text-neutral-900 cursor-pointer">
+            Year
+          </button>
         </div>
       </div>
 
-      {/* Analytics Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
-          <span className="text-xs text-slate-500 uppercase font-semibold">Average Daily Spend</span>
-          <div className="text-2xl font-bold text-slate-900 mt-1">$94.50</div>
-          <p className="text-xs text-emerald-600 font-semibold mt-1">↓ 14% less than last month</p>
+      {/* Summary Row */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-white border border-neutral-200 rounded-xl p-5">
+          <span className="text-xs text-neutral-500">Average Daily Spend</span>
+          <div className="text-2xl font-bold text-neutral-900 mt-1">$94.50</div>
+          <p className="text-xs text-emerald-600 mt-1">14% lower than last month</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
-          <span className="text-xs text-slate-500 uppercase font-semibold">Savings Rate</span>
-          <div className="text-2xl font-bold text-emerald-600 mt-1">42.5%</div>
-          <p className="text-xs text-slate-500 mt-1">Goal: 40% (Surpassed)</p>
+        <div className="bg-white border border-neutral-200 rounded-xl p-5">
+          <span className="text-xs text-neutral-500">Savings Rate</span>
+          <div className="text-2xl font-bold text-neutral-900 mt-1">42.5%</div>
+          <p className="text-xs text-neutral-500 mt-1">Target: 40%</p>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
-          <span className="text-xs text-slate-500 uppercase font-semibold">Largest Expense Category</span>
-          <div className="text-2xl font-bold text-slate-900 mt-1">Housing</div>
-          <p className="text-xs text-slate-500 mt-1">Accounts for 38% of outflow</p>
+        <div className="bg-white border border-neutral-200 rounded-xl p-5">
+          <span className="text-xs text-neutral-500">Top Expense</span>
+          <div className="text-2xl font-bold text-neutral-900 mt-1">Housing</div>
+          <p className="text-xs text-neutral-500 mt-1">38% of monthly spending</p>
         </div>
       </div>
 
-      {/* Visual Analytics Sections */}
+      {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
-        {/* Category Breakdown */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 shadow-xs">
-          <h2 className="text-sm font-bold text-slate-900">Expense Distribution by Category</h2>
-          
-          <div className="space-y-3">
-            <div>
-              <div className="flex justify-between text-xs mb-1">
-                <span className="text-slate-700 font-medium">Housing & Rent</span>
-                <span className="text-slate-500 font-semibold">$950.00 (38%)</span>
-              </div>
-              <div className="w-full bg-slate-100 rounded-full h-2">
-                <div className="bg-emerald-600 h-2 rounded-full w-[38%]"></div>
-              </div>
-            </div>
+        {/* Category Distribution */}
+        <ChartCard
+          title="Category Spending"
+          subtitle="Share of total monthly expenses"
+          badge="Nov 2026"
+        >
+          <div className="flex flex-col sm:flex-row items-center gap-6 pt-2">
+            {/* Pure SVG Donut */}
+            <svg viewBox="0 0 36 36" className="w-36 h-36 -rotate-90 flex-shrink-0">
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#f5f5f5" strokeWidth="4.5" />
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#10b981" strokeWidth="4.5" strokeDasharray="34 88" strokeDashoffset="0" />
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#0ea5e9" strokeWidth="4.5" strokeDasharray="22 88" strokeDashoffset="-34" />
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#ec4899" strokeWidth="4.5" strokeDasharray="14 88" strokeDashoffset="-56" />
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#8b5cf6" strokeWidth="4.5" strokeDasharray="10 88" strokeDashoffset="-70" />
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#f59e0b" strokeWidth="4.5" strokeDasharray="8 88" strokeDashoffset="-80" />
+            </svg>
 
-            <div>
-              <div className="flex justify-between text-xs mb-1">
-                <span className="text-slate-700 font-medium">Groceries & Food</span>
-                <span className="text-slate-500 font-semibold">$640.00 (25%)</span>
+            <div className="flex-1 w-full space-y-2.5 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-2 text-neutral-700">
+                  <span className="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span>Housing &amp; Rent
+                </span>
+                <span className="font-semibold text-neutral-900">$950 (38%)</span>
               </div>
-              <div className="w-full bg-slate-100 rounded-full h-2">
-                <div className="bg-teal-500 h-2 rounded-full w-[25%]"></div>
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-2 text-neutral-700">
+                  <span className="w-2.5 h-2.5 rounded-xs bg-sky-500"></span>Groceries
+                </span>
+                <span className="font-semibold text-neutral-900">$640 (25%)</span>
               </div>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-xs mb-1">
-                <span className="text-slate-700 font-medium">Dining Out & Drinks</span>
-                <span className="text-slate-500 font-semibold">$340.00 (14%)</span>
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-2 text-neutral-700">
+                  <span className="w-2.5 h-2.5 rounded-xs bg-pink-500"></span>Dining &amp; Leisure
+                </span>
+                <span className="font-semibold text-neutral-900">$340 (14%)</span>
               </div>
-              <div className="w-full bg-slate-100 rounded-full h-2">
-                <div className="bg-amber-500 h-2 rounded-full w-[14%]"></div>
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-2 text-neutral-700">
+                  <span className="w-2.5 h-2.5 rounded-xs bg-violet-500"></span>Utilities
+                </span>
+                <span className="font-semibold text-neutral-900">$180 (7%)</span>
               </div>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-xs mb-1">
-                <span className="text-slate-700 font-medium">Utilities</span>
-                <span className="text-slate-500 font-semibold">$180.00 (7%)</span>
-              </div>
-              <div className="w-full bg-slate-100 rounded-full h-2">
-                <div className="bg-cyan-500 h-2 rounded-full w-[7%]"></div>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-xs mb-1">
-                <span className="text-slate-700 font-medium">Transportation</span>
-                <span className="text-slate-500 font-semibold">$140.00 (6%)</span>
-              </div>
-              <div className="w-full bg-slate-100 rounded-full h-2">
-                <div className="bg-indigo-500 h-2 rounded-full w-[6%]"></div>
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-2 text-neutral-700">
+                  <span className="w-2.5 h-2.5 rounded-xs bg-amber-500"></span>Transport
+                </span>
+                <span className="font-semibold text-neutral-900">$140 (6%)</span>
               </div>
             </div>
           </div>
-        </div>
+        </ChartCard>
 
-        {/* Monthly Cash Flow Comparison (Pure Tailwind Bar Visualization) */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 shadow-xs">
-          <h2 className="text-sm font-bold text-slate-900">Monthly Cash Flow Comparison</h2>
-          <p className="text-xs text-slate-500">Income vs. Expense over the past 4 months</p>
-
-          <div className="grid grid-cols-4 gap-4 h-48 items-end pt-6 border-b border-slate-200 text-center">
-            
-            {/* Aug */}
+        {/* Cash Flow Bars */}
+        <ChartCard
+          title="Monthly Cash Flow"
+          subtitle="Income vs. expenses over the last 4 months"
+        >
+          <div className="grid grid-cols-4 gap-4 h-44 items-end pt-4 border-b border-neutral-200 text-center">
             <div className="flex flex-col items-center gap-1.5 h-full justify-end">
               <div className="w-full flex items-end justify-center gap-1.5 h-32">
-                <div className="w-3.5 bg-emerald-500 rounded-t h-[75%]"></div>
-                <div className="w-3.5 bg-rose-500 rounded-t h-[45%]"></div>
+                <div className="w-3 bg-emerald-500 rounded-t h-[75%]"></div>
+                <div className="w-3 bg-rose-400 rounded-t h-[45%]"></div>
               </div>
-              <span className="text-[11px] text-slate-500 font-medium">Aug</span>
+              <span className="text-[11px] text-neutral-500">Aug</span>
             </div>
 
-            {/* Sep */}
             <div className="flex flex-col items-center gap-1.5 h-full justify-end">
               <div className="w-full flex items-end justify-center gap-1.5 h-32">
-                <div className="w-3.5 bg-emerald-500 rounded-t h-[80%]"></div>
-                <div className="w-3.5 bg-rose-500 rounded-t h-[50%]"></div>
+                <div className="w-3 bg-emerald-500 rounded-t h-[80%]"></div>
+                <div className="w-3 bg-rose-400 rounded-t h-[50%]"></div>
               </div>
-              <span className="text-[11px] text-slate-500 font-medium">Sep</span>
+              <span className="text-[11px] text-neutral-500">Sep</span>
             </div>
 
-            {/* Oct */}
             <div className="flex flex-col items-center gap-1.5 h-full justify-end">
               <div className="w-full flex items-end justify-center gap-1.5 h-32">
-                <div className="w-3.5 bg-emerald-500 rounded-t h-[85%]"></div>
-                <div className="w-3.5 bg-rose-500 rounded-t h-[55%]"></div>
+                <div className="w-3 bg-emerald-500 rounded-t h-[85%]"></div>
+                <div className="w-3 bg-rose-400 rounded-t h-[55%]"></div>
               </div>
-              <span className="text-[11px] text-slate-500 font-medium">Oct</span>
+              <span className="text-[11px] text-neutral-500">Oct</span>
             </div>
 
-            {/* Nov */}
             <div className="flex flex-col items-center gap-1.5 h-full justify-end">
               <div className="w-full flex items-end justify-center gap-1.5 h-32">
-                <div className="w-3.5 bg-emerald-500 rounded-t h-[95%]"></div>
-                <div className="w-3.5 bg-rose-500 rounded-t h-[40%]"></div>
+                <div className="w-3 bg-emerald-500 rounded-t h-[95%]"></div>
+                <div className="w-3 bg-rose-400 rounded-t h-[40%]"></div>
               </div>
-              <span className="text-[11px] text-emerald-600 font-bold">Nov</span>
+              <span className="text-[11px] text-neutral-900 font-semibold">Nov</span>
             </div>
-
           </div>
 
-          <div className="flex justify-center gap-6 text-xs pt-1">
+          <div className="flex justify-center gap-6 text-xs pt-3">
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-emerald-500 rounded-xs"></div>
-              <span className="text-slate-700 font-medium">Income</span>
+              <span className="w-2.5 h-2.5 bg-emerald-500 rounded-xs"></span>
+              <span className="text-neutral-600">Income</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 bg-rose-500 rounded-xs"></div>
-              <span className="text-slate-700 font-medium">Expenses</span>
+              <span className="w-2.5 h-2.5 bg-rose-400 rounded-xs"></span>
+              <span className="text-neutral-600">Expenses</span>
             </div>
           </div>
-        </div>
+        </ChartCard>
 
       </div>
 

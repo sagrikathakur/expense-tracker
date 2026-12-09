@@ -17,81 +17,72 @@ import ForgotPassword from './pages/ForgotPassword.jsx';
 
 const App = () => {
   return (
-    <div className="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans selection:bg-emerald-600 selection:text-white">
+    <div className="bg-white text-slate-800 min-h-screen flex flex-col font-sans selection:bg-sky-600 selection:text-white">
       
-      {/* 1. Header / Navbar */}
+      {/* Top Navbar */}
       <Navbar />
 
-      {/* App Shell: Sidebar + Main Content */}
-      <div className="flex-1 flex max-w-7xl w-full mx-auto">
-        
-        {/* Left Navigation Sidebar */}
-        <Sidebar />
+      {/* Landing Overview */}
+      <section id="home" className="scroll-mt-16">
+        <Home />
+      </section>
 
-        {/* Main Content Area */}
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-8 space-y-14 min-w-0">
+      {/* Workspace Shell: Sticky Sidebar + Main Content */}
+      <div className="flex-1 bg-slate-50/40">
+        <div className="flex max-w-6xl w-full mx-auto">
           
-          {/* Section 1: Landing Overview */}
-          <section id="home" className="scroll-mt-20">
-            <Home />
-          </section>
+          <Sidebar />
 
-          {/* Section 2: Personalized Financial Dashboard */}
-          <section id="dashboard" className="scroll-mt-20 pt-8 border-t border-slate-200">
-            <Dashboard />
-          </section>
+          <main className="flex-1 px-4 sm:px-6 lg:px-8 py-10 space-y-14 min-w-0">
+            
+            <section id="dashboard" className="scroll-mt-20">
+              <Dashboard />
+            </section>
 
-          {/* Section 3: Income & Expense Transaction Management */}
-          <section id="transactions" className="scroll-mt-20 pt-8 border-t border-slate-200">
-            <Transactions />
-          </section>
+            <section id="transactions" className="scroll-mt-20 pt-8 border-t border-slate-200/80">
+              <Transactions />
+            </section>
 
-          {/* Section 4: Budget Management & Spending Limits */}
-          <section id="budgets" className="scroll-mt-20 pt-8 border-t border-slate-200">
-            <Budgets />
-          </section>
+            <section id="budgets" className="scroll-mt-20 pt-8 border-t border-slate-200/80">
+              <Budgets />
+            </section>
 
-          {/* Section 5: Savings Goals */}
-          <section id="goals" className="scroll-mt-20 pt-8 border-t border-slate-200">
-            <SavingsGoals />
-          </section>
+            <section id="goals" className="scroll-mt-20 pt-8 border-t border-slate-200/80">
+              <SavingsGoals />
+            </section>
 
-          {/* Section 6: Spending Trends & Analytics */}
-          <section id="analytics" className="scroll-mt-20 pt-8 border-t border-slate-200">
-            <Analytics />
-          </section>
+            <section id="analytics" className="scroll-mt-20 pt-8 border-t border-slate-200/80">
+              <Analytics />
+            </section>
 
-          {/* Section 7: AI-Powered Financial Assistant & Insights */}
-          <section id="ai-assistant" className="scroll-mt-20 pt-8 border-t border-slate-200">
-            <AIAssistant />
-          </section>
+            <section id="ai-assistant" className="scroll-mt-20 pt-8 border-t border-slate-200/80">
+              <AIAssistant />
+            </section>
 
-          {/* Section 8: Smart Notifications */}
-          <section id="notifications" className="scroll-mt-20 pt-8 border-t border-slate-200">
-            <Notifications />
-          </section>
+            <section id="notifications" className="scroll-mt-20 pt-8 border-t border-slate-200/80">
+              <Notifications />
+            </section>
 
-          {/* Section 9: User Profile & Settings */}
-          <section id="profile" className="scroll-mt-20 pt-8 border-t border-slate-200">
-            <Profile />
-          </section>
+            <section id="profile" className="scroll-mt-20 pt-8 border-t border-slate-200/80">
+              <Profile />
+            </section>
 
-          {/* Section 10: Authentication Pages (Login, Register, Forgot Password) */}
-          <section id="auth" className="scroll-mt-20 pt-8 border-t border-slate-200 space-y-6">
-            <div>
-              <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Authentication Screens</h1>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                Ready-to-connect Login, Registration, and Password Recovery pages for when you add routing and auth state.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-              <Login />
-              <Register />
-              <ForgotPassword />
-            </div>
-          </section>
+            <section id="auth" className="scroll-mt-20 pt-8 border-t border-slate-200/80 space-y-5">
+              <div>
+                <h1 className="text-xl font-bold text-slate-900 tracking-tight">Account Access</h1>
+                <p className="text-xs text-slate-500 mt-1">
+                  Sign in, create an account, or recover your password.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+                <Login />
+                <Register />
+                <ForgotPassword />
+              </div>
+            </section>
 
-        </main>
+          </main>
+        </div>
       </div>
 
       {/* Footer */}

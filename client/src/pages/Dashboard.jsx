@@ -5,230 +5,241 @@ const Dashboard = () => {
   return (
     <div className="space-y-6">
       
-      {/* Welcome Banner */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-2">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Financial Dashboard
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+          </div>
+          <h1 className="text-2xl font-bold text-neutral-900 tracking-tight">
+            Simple Finance Tracker + Analytics
           </h1>
-          <p className="text-slate-500 text-xs sm:text-sm mt-1">
-            Welcome back! Here is your personal financial overview for this month.
-          </p>
         </div>
-        <div className="flex items-center gap-3">
-          <button 
-            type="button" 
-            className="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold shadow-xs transition cursor-pointer"
+
+        <div className="flex items-center gap-2">
+          <a
+            href="#analytics"
+            className="px-3.5 py-1.5 rounded-lg bg-white hover:bg-neutral-50 text-neutral-700 border border-neutral-200 text-xs font-medium transition"
           >
-            Download Report
-          </button>
-          <button 
-            type="button" 
-            className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-sm transition cursor-pointer"
+            Export Report
+          </a>
+          <a
+            href="#transactions"
+            className="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white text-xs font-medium transition"
           >
-            + Add Income / Expense
-          </button>
+            + Add Entry
+          </a>
         </div>
       </div>
 
-      {/* Summary Stat Cards */}
+      {/* 4 Clean KPI Cards (Matching Notion Finance Tracker style) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard 
-          title="Total Balance" 
-          amount="$24,580.00" 
-          change="+8.4%" 
-          isPositive={true} 
-          subtitle="Updated 10 mins ago" 
-        />
-        <StatCard 
-          title="Monthly Income" 
-          amount="$6,250.00" 
-          change="+12.0%" 
-          isPositive={true} 
-          subtitle="Salary & Freelance" 
-        />
-        <StatCard 
-          title="Total Expenses" 
-          amount="$2,840.50" 
-          change="-3.5%" 
-          isPositive={false} 
-          subtitle="52 transactions this month" 
-        />
-        <StatCard 
-          title="Monthly Savings" 
-          amount="$3,409.50" 
-          change="+18.2%" 
-          isPositive={true} 
-          subtitle="Goal target: 70% reached" 
-        />
+        <StatCard title="Total Transactions" value="10" tone="neutral" iconType="swap" />
+        <StatCard title="Total Income" value="$5.8K" tone="income" iconType="up" />
+        <StatCard title="Total Expense" value="$2.0K" tone="expense" iconType="down" />
+        <StatCard title="Net Cash Flow" value="$3.8K" tone="income" iconType="swap" />
       </div>
 
-      {/* AI Smart Insight Banner */}
-      <div className="p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
-            AI
-          </div>
-          <div>
-            <p className="text-xs font-bold text-emerald-900">Smart Financial Recommendation</p>
-            <p className="text-xs text-slate-700 mt-0.5">
-              You spent 18% less on Dining Out this week. If you maintain this pace, you will save an additional <span className="text-slate-900 font-bold">$280</span> by the end of the month.
-            </p>
-          </div>
-        </div>
-        <a 
-          href="#ai-assistant" 
-          className="text-xs font-bold text-emerald-700 hover:text-emerald-800 whitespace-nowrap"
-        >
-          View Full AI Analysis →
-        </a>
-      </div>
+      {/* Income Database Table */}
+      <div className="bg-white border border-neutral-200 rounded-xl p-5 space-y-4">
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-800 text-xs font-medium">
+            <svg className="w-3.5 h-3.5 text-neutral-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Income
+          </span>
 
-      {/* Main Grid: Recent Transactions & Category Breakdown */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        {/* Left Column: Recent Transactions (2 cols on lg) */}
-        <div className="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-bold text-slate-900">Recent Transactions</h2>
-            <a href="#transactions" className="text-xs text-emerald-600 hover:text-emerald-700 font-semibold">
-              View All
+          <div className="flex items-center gap-3 text-neutral-400">
+            <a href="#transactions" className="text-xs text-neutral-500 hover:text-neutral-900 font-medium">
+              Filter
             </a>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="text-slate-500 border-b border-slate-200">
-                  <th className="pb-3 font-semibold">Transaction</th>
-                  <th className="pb-3 font-semibold">Category</th>
-                  <th className="pb-3 font-semibold">Date</th>
-                  <th className="pb-3 font-semibold text-right">Amount</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-700">
-                <tr className="hover:bg-slate-50 transition">
-                  <td className="py-3 font-medium text-slate-900">Client Payment - Web Design</td>
-                  <td className="py-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      Income
-                    </span>
-                  </td>
-                  <td className="py-3 text-slate-500">Nov 20, 2026</td>
-                  <td className="py-3 text-right font-bold text-emerald-600">+$1,450.00</td>
-                </tr>
-                <tr className="hover:bg-slate-50 transition">
-                  <td className="py-3 font-medium text-slate-900">Whole Foods Supermarket</td>
-                  <td className="py-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200">
-                      Groceries
-                    </span>
-                  </td>
-                  <td className="py-3 text-slate-500">Nov 19, 2026</td>
-                  <td className="py-3 text-right font-bold text-rose-600">-$134.20</td>
-                </tr>
-                <tr className="hover:bg-slate-50 transition">
-                  <td className="py-3 font-medium text-slate-900">Monthly Apartment Rent</td>
-                  <td className="py-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200">
-                      Housing
-                    </span>
-                  </td>
-                  <td className="py-3 text-slate-500">Nov 18, 2026</td>
-                  <td className="py-3 text-right font-bold text-rose-600">-$950.00</td>
-                </tr>
-                <tr className="hover:bg-slate-50 transition">
-                  <td className="py-3 font-medium text-slate-900">Netflix & Spotify Subscription</td>
-                  <td className="py-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200">
-                      Entertainment
-                    </span>
-                  </td>
-                  <td className="py-3 text-slate-500">Nov 15, 2026</td>
-                  <td className="py-3 text-right font-bold text-rose-600">-$28.99</td>
-                </tr>
-                <tr className="hover:bg-slate-50 transition">
-                  <td className="py-3 font-medium text-slate-900">Electric & Water Utilities</td>
-                  <td className="py-3">
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200">
-                      Utilities
-                    </span>
-                  </td>
-                  <td className="py-3 text-slate-500">Nov 12, 2026</td>
-                  <td className="py-3 text-right font-bold text-rose-600">-$84.50</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* Right Column: Monthly Budget Progress */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 shadow-xs">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900">Budget Utilization</h2>
-            <span className="text-xs text-slate-500 font-medium">Nov 2026</span>
-          </div>
-
-          <p className="text-xs text-slate-600">
-            Total Budget: <span className="text-slate-900 font-bold">$3,500.00</span> | Spent: <span className="text-emerald-600 font-bold">$2,840.50</span>
-          </p>
-
-          <div className="space-y-4 pt-2">
-            {/* Category 1 */}
-            <div>
-              <div className="flex justify-between text-xs mb-1">
-                <span className="text-slate-700 font-medium">Housing & Rent</span>
-                <span className="text-slate-500">$950 / $1,000 (95%)</span>
-              </div>
-              <div className="w-full bg-slate-100 rounded-full h-2">
-                <div className="bg-amber-500 h-2 rounded-full w-[95%]"></div>
-              </div>
-            </div>
-
-            {/* Category 2 */}
-            <div>
-              <div className="flex justify-between text-xs mb-1">
-                <span className="text-slate-700 font-medium">Groceries & Food</span>
-                <span className="text-slate-500">$640 / $800 (80%)</span>
-              </div>
-              <div className="w-full bg-slate-100 rounded-full h-2">
-                <div className="bg-emerald-500 h-2 rounded-full w-[80%]"></div>
-              </div>
-            </div>
-
-            {/* Category 3 */}
-            <div>
-              <div className="flex justify-between text-xs mb-1">
-                <span className="text-slate-700 font-medium">Transportation</span>
-                <span className="text-slate-500">$180 / $300 (60%)</span>
-              </div>
-              <div className="w-full bg-slate-100 rounded-full h-2">
-                <div className="bg-teal-500 h-2 rounded-full w-[60%]"></div>
-              </div>
-            </div>
-
-            {/* Category 4 */}
-            <div>
-              <div className="flex justify-between text-xs mb-1">
-                <span className="text-slate-700 font-medium">Entertainment</span>
-                <span className="text-rose-600 font-bold">$220 / $200 (110% Over)</span>
-              </div>
-              <div className="w-full bg-slate-100 rounded-full h-2">
-                <div className="bg-rose-500 h-2 rounded-full w-full"></div>
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-2 border-t border-slate-100">
-            <a 
-              href="#budgets" 
-              className="text-xs text-center block w-full py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold rounded-lg border border-slate-200 transition"
-            >
-              Adjust Category Budgets
+            <a href="#transactions" className="text-xs text-neutral-500 hover:text-neutral-900 font-medium">
+              View all
             </a>
           </div>
         </div>
 
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="text-neutral-400 border-b border-neutral-200">
+                <th className="pb-2.5 font-medium w-10">#</th>
+                <th className="pb-2.5 font-medium">Date</th>
+                <th className="pb-2.5 font-medium text-right pr-6">Amount</th>
+                <th className="pb-2.5 font-medium">Category</th>
+                <th className="pb-2.5 font-medium">Subcategory</th>
+                <th className="pb-2.5 font-medium">Payment</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-neutral-100 text-neutral-700">
+              <tr className="hover:bg-neutral-50/70">
+                <td className="py-2.5 text-neutral-500">1</td>
+                <td className="py-2.5 text-neutral-800">November 5, 2026</td>
+                <td className="py-2.5 text-right pr-6 font-medium text-neutral-900">$5,000.00</td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-emerald-100/80 text-emerald-800 text-[11px] font-medium">
+                    Salary
+                  </span>
+                </td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[11px] font-medium">
+                    Work
+                  </span>
+                </td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[11px] font-medium">
+                    Bank
+                  </span>
+                </td>
+              </tr>
+
+              <tr className="hover:bg-neutral-50/70">
+                <td className="py-2.5 text-neutral-500">2</td>
+                <td className="py-2.5 text-neutral-800">November 18, 2026</td>
+                <td className="py-2.5 text-right pr-6 font-medium text-neutral-900">$800.00</td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-emerald-100/80 text-emerald-800 text-[11px] font-medium">
+                    Freelance
+                  </span>
+                </td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[11px] font-medium">
+                    Client Work
+                  </span>
+                </td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[11px] font-medium">
+                    Bank
+                  </span>
+                </td>
+              </tr>
+
+              <tr className="hover:bg-neutral-50/70">
+                <td className="py-2.5 text-neutral-500">3</td>
+                <td className="py-2.5 text-neutral-800">November 20, 2026</td>
+                <td className="py-2.5 text-right pr-6 font-medium text-neutral-900">$10.00</td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-amber-100/70 text-amber-800 text-[11px] font-medium">
+                    Refund
+                  </span>
+                </td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[11px] font-medium">
+                    Refund
+                  </span>
+                </td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-purple-100/70 text-purple-800 text-[11px] font-medium">
+                    Cash
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Expenses Database Table */}
+      <div className="bg-white border border-neutral-200 rounded-xl p-5 space-y-4">
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-800 text-xs font-medium">
+            <svg className="w-3.5 h-3.5 text-neutral-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Expenses
+          </span>
+
+          <div className="flex items-center gap-3 text-neutral-400">
+            <a href="#transactions" className="text-xs text-neutral-500 hover:text-neutral-900 font-medium">
+              Filter
+            </a>
+            <a href="#transactions" className="text-xs text-neutral-500 hover:text-neutral-900 font-medium">
+              View all
+            </a>
+          </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="text-neutral-400 border-b border-neutral-200">
+                <th className="pb-2.5 font-medium w-10">#</th>
+                <th className="pb-2.5 font-medium">Date</th>
+                <th className="pb-2.5 font-medium text-right pr-6">Amount</th>
+                <th className="pb-2.5 font-medium">Category</th>
+                <th className="pb-2.5 font-medium">Subcategory</th>
+                <th className="pb-2.5 font-medium">Payment</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-neutral-100 text-neutral-700">
+              <tr className="hover:bg-neutral-50/70">
+                <td className="py-2.5 text-neutral-500">1</td>
+                <td className="py-2.5 text-neutral-800">November 17, 2026</td>
+                <td className="py-2.5 text-right pr-6 font-medium text-neutral-900">-$200.00</td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-rose-100/80 text-rose-800 text-[11px] font-medium">
+                    Entertainment
+                  </span>
+                </td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-rose-50 text-rose-700 text-[11px] font-medium">
+                    Movie ticket
+                  </span>
+                </td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-purple-100/70 text-purple-800 text-[11px] font-medium">
+                    Cash
+                  </span>
+                </td>
+              </tr>
+
+              <tr className="hover:bg-neutral-50/70">
+                <td className="py-2.5 text-neutral-500">2</td>
+                <td className="py-2.5 text-neutral-800">November 19, 2026</td>
+                <td className="py-2.5 text-right pr-6 font-medium text-neutral-900">-$20.00</td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-orange-100/80 text-orange-800 text-[11px] font-medium">
+                    Transport
+                  </span>
+                </td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-orange-50 text-orange-700 text-[11px] font-medium">
+                    Uber
+                  </span>
+                </td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-purple-100/70 text-purple-800 text-[11px] font-medium">
+                    Cash
+                  </span>
+                </td>
+              </tr>
+
+              <tr className="hover:bg-neutral-50/70">
+                <td className="py-2.5 text-neutral-500">3</td>
+                <td className="py-2.5 text-neutral-800">November 21, 2026</td>
+                <td className="py-2.5 text-right pr-6 font-medium text-neutral-900">-$134.20</td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-sky-100/80 text-sky-800 text-[11px] font-medium">
+                    Groceries
+                  </span>
+                </td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-medium">
+                    Supermarket
+                  </span>
+                </td>
+                <td className="py-2.5">
+                  <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[11px] font-medium">
+                    Bank
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
     </div>
